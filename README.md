@@ -756,6 +756,17 @@ n log n, 44 s to 148 ms on 2.8 MB) is for text with long aligned runs, which the
 does not have. Each of Baker's stacks at 0.9.0 (baker-dev ecd6cb0) opens with no error,
 warning or note.
 
+Baker 0.10.0 against 0.9.0, three runs each, alternated, by a client that does not poll,
+RelWithDebInfo builds (GCC), on Duel grown again to 2 MB (1,768 fighters): the first check
+161 to 199 ms (173 to 207), a check after an edit to `local.dta` 69 to 114 ms, medians 82 to
+91 (70 to 147, medians 86 to 101), the outline after an edit 85 to 135 ms (81 to 247, one
+outlier), Format Document 95 to 238 ms, medians 103 to 114 (84 to 254, medians 99 to 120).
+The same within the noise; this container is slower and noisier than the one 0.9.0 was
+measured on, so the figures are not comparable with the paragraph above, only with each
+other. Each of Baker's stacks at 0.10.0 (baker-dev 0a4cbde) opens with no error, warning or
+note, Hearth's `(@handles on_need_critical)` included once the reference's messages are
+declared.
+
 ## Baker
 
 The server builds against a released Baker, `zach/baker` `v0.10.0`, through its public headers
