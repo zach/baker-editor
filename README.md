@@ -97,7 +97,12 @@ its layers as the game would, with the text of open editors in place of the file
 - **the one-way rule:** a harder pack calling a softer pack's script function (a warning);
 - **shapes:** a value of the wrong type or out of range (an error), a field no shape declares
   (information, once for its shape, at its first record, saying how many more records have
-  it: Baker 0.9.0).
+  it: Baker 0.9.0);
+- **messages:** a `{class}` that declares it handles a message nothing sends, `(@handles
+  zap)`, or handles one it does not declare (Baker 0.10.0, warnings). The messages the game's
+  C++ sends, the reference's `messages` (`baker.reference/1.7`), are declared to the check
+  (`Context::sends`), and so is the typed message each method answers, so `(@handles
+  on_need_critical)` in Hearth is not reported. Hover on `@handles` says what it does.
 
 The files of the project's `(scenarios ...)` and `(objectives ...)`, open or not, and any
 other open `.dta` file of the project that its layers do not read, are read on their own and
@@ -178,8 +183,8 @@ does not know (`@rnage`) is one `check` warns of; in a `#shape`, on a type (`int
 - in a `#shape`: beside its fields, the shape's words (`@at @keyed @rule @desc @note`, and
   `@view @cxx_name` for a C++ view); after a field's name, the types and the project's shapes
   (`int` ... `curve`, `(list T)`, `(key_of TABLE)`, `(asset KIND)`); after the type, the
-  field's words (`@range` ... `@one_of @optional`, `@renamed_from`, and `@view @cxx
-  @cxx_name`); after a
+  field's words (`@range` ... `@one_of @optional`, `@renamed_from`, `@view @cxx
+  @cxx_name`, and `@whole`, a field the layers replace whole: Baker 0.10.0); after a
   rule's expression, `@warn`; in `(list `, the element types, and after them the counts the
   stack's lists of that field hold, most used first, and the range they span (on Duel, with
   `hitbox` made `(list float `, `4`); in `(key_of `, the keyed
@@ -200,7 +205,10 @@ tweak reads, as a misspelling looks, is a warning. In Duel, `(buffer 50)` and a 
 A tweak of a type of the game's own (`vec2`) is made from the value types the reference gives
 it (`DescribedTweaks`, Baker 0.4.0). For a tweak Baker cannot describe, and for a range
 written beside a value no tweak reads, a value outside its range is a warning: only the
-running game refuses it. A shape's range is `check`'s error.
+running game refuses it. A shape's range is `check`'s error. Since Baker 0.10.0 a tweak registry binds one
+live Config, and each check makes a Config beside the one the server keeps, so the check's
+Config binds none (`ConfigOptions::tweaks = nullptr`) and the reference's tweaks hold the
+merged tree by their own registry.
 
 **Go-to-definition** jumps from:
 
@@ -750,7 +758,7 @@ warning or note.
 
 ## Baker
 
-The server builds against a released Baker, `zach/baker` `v0.9.0`, through its public headers
+The server builds against a released Baker, `zach/baker` `v0.10.0`, through its public headers
 and `baker::tools`.
 `-DBAKER_EDITOR_BAKER_DIR=PATH` builds against a local checkout instead. The stacks it is
 tried on come from Baker's development repository, `zach/baker-dev` (`stacks/`), which the

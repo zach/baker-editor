@@ -481,7 +481,12 @@ Diagnosis diagnose(const Setup& setup, const baker::Context& ctx, const Buffers&
     if (!loaded->config) {
         stack_read = std::make_shared<KeptRead>();
         stack_read->buffers = &buffers;
-        loaded->config = std::make_shared<baker::Config>();
+        // It binds no tweaks: a registry is one live Config's (Baker 0.10.0), and a check makes
+        // a Config each time, beside the one it keeps. The game's tweaks are held to the
+        // merged tree by their own registry (tweaks.hpp).
+        baker::ConfigOptions no_tweaks;
+        no_tweaks.tweaks = nullptr;
+        loaded->config = std::make_shared<baker::Config>(no_tweaks);
         baker::Config& cfg = *loaded->config;
         cfg.set_warning_handler([read = stack_read](const baker::Error& e) {
             read->warnings.push_back(problem_of(e, Severity::Warning));

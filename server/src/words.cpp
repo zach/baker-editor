@@ -69,6 +69,15 @@ constexpr std::array kWords{
     Word{"@cxx_name", "NAME",
          "The C++ name of the view's struct or member, where the data's is not a C++ name.",
          " ${1:name}"},
+    // Baker 0.10.0: a field one value to the layers, and a class's messages.
+    Word{"@whole", "",
+         "The field is one value to the layers: a layer that writes it replaces it whole, "
+         "`(when (any key))` over `(when (all lit (not wet)))`, rather than merging into it.",
+         ""},
+    Word{"@handles", "MESSAGE...",
+         "In a `{class}` or `{extend}`: the messages it handles. `check` warns at a handler the "
+         "class does not list, and at a listed message nothing sends; dispatch never reads it.",
+         " ${1:message}"},
 };
 
 constexpr std::string_view kData[] = {"@range",  "@step",  "@kind", "@desc", "@note",
@@ -77,7 +86,7 @@ constexpr std::string_view kShape[] = {"@at",   "@keyed", "@rule",    "@desc",
                                        "@note", "@view",  "@cxx_name"};
 constexpr std::string_view kField[] = {"@range", "@step",   "@kind",     "@desc",
                                        "@note",  "@one_of", "@optional", "@renamed_from",
-                                       "@view",  "@cxx",    "@cxx_name"};
+                                       "@view",  "@cxx",    "@cxx_name", "@whole"};
 constexpr std::string_view kRule[] = {"@warn"};
 
 }  // namespace

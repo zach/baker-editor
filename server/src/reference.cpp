@@ -131,9 +131,12 @@ void declare_types(baker::Context& ctx, const nlohmann::json& doc, Reference& ou
             for (const nlohmann::json& m : t.value("methods", nlohmann::json::array())) {
                 if (!m.is_object() || m.value("name", "").empty()) continue;
                 Described& d = described.emplace_back(m, false);
+                // The typed message the method answers (1.7), so check counts a class's
+                // (@handles ...) of it as one the type handles.
                 methods.push_back({baker::Symbol(m.value("name", "")),
-                                   std::span<const baker::OverloadDescription>(
-                                       d.overloads.data(), d.overloads.size())});
+                                   std::span<const baker::OverloadDescription>(d.overloads.data(),
+                                                                               d.overloads.size()),
+                                   d.keep(m.value("message", ""))});
             }
             // A type the Context already has is Baker's own, as fully known as a declared one.
             if (baker::tools::has_type(ctx, baker::Symbol(name))) {
@@ -330,6 +333,11 @@ bool load_reference(baker::Context& ctx, const std::string& path, Reference& out
         }
     }
     declare_types(ctx, doc, out);
+    // The messages the game's C++ sends (baker.reference/1.7): check reports a class's
+    // (@handles ...) of one nothing sends, and these are sent.
+    for (const nlohmann::json& m : doc.value("messages", nlohmann::json::array()))
+        if (m.is_object() && !m.value("name", "").empty())
+            ctx.sends(baker::Symbol(m.value("name", "")));
     for (const auto& [name, type] : out.object_types) {
         const baker::Symbol object(name);
         // Baker's own (its scheduler), or a function of the game's.

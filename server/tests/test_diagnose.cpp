@@ -481,3 +481,31 @@ TEST_CASE("a special form's signatures are its usage, the whole call (baker.refe
     CHECK(r.all[1].signatures == std::vector<std::string>{"{twice int}"});  // its parameters
     std::filesystem::remove(path);
 }
+
+TEST_CASE("a message the game's C++ sends is handled, not reported (baker.reference/1.7)") {
+    // The project's reference, with a message registry: C++ sends `alarm`.
+    nlohmann::json doc = nlohmann::json::parse(file_text(kProject + "/reference.json"));
+    doc["reference"]["schema"] = "baker.reference/1.7";
+    doc["reference"]["messages"] = nlohmann::json::array(
+        {{{"name", "alarm"}, {"type", "Alarm"}, {"fields", nlohmann::json::array()}, {"doc", ""}}});
+    const std::string path =
+        (std::filesystem::temp_directory_path() / "baker_lsp_messages.json").string();
+    std::ofstream(path) << doc.dump();
+
+    Setup setup = project();
+    setup.reference = path;
+    baker::Context ctx;
+    Reference r;
+    std::string error;
+    REQUIRE(load_reference(ctx, path, r, error));
+    setup.objects = r.objects;
+    setup.types = r.declared_types;
+    Buffers buffers;
+    buffers.set(kLocal,
+                "#autorun {class watcher (@handles alarm) (alarm () 1)}\n"
+                "#autorun {class zapper (@handles zap) (zap () 1)}\n");
+    const Diagnosis d = diagnose(setup, ctx, buffers, true);
+    REQUIRE(d.problems.size() == 1);  // zap: nothing sends it
+    CHECK(d.problems[0].message.find("'zap'") != std::string::npos);
+    std::filesystem::remove(path);
+}

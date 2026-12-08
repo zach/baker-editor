@@ -282,7 +282,8 @@ TEST_CASE("completion in a #shape: its words, a field's type and words, tables, 
     CHECK(offered("#shape (tower (aim (|") == std::vector<std::string>{"list", "key_of", "asset"});
     CHECK(offered("#shape (tower (aim int |") ==
           std::vector<std::string>{"@range", "@step", "@kind", "@desc", "@note", "@one_of",
-                                   "@optional", "@renamed_from", "@view", "@cxx", "@cxx_name"});
+                                   "@optional", "@renamed_from", "@view", "@cxx", "@cxx_name",
+                                   "@whole"});
     CHECK(offered("#shape (tower (aim int (@o|") ==
           std::vector<std::string>{"@one_of", "@optional"});
     CHECK(offered("#shape (tower (target (key_of |") == std::vector<std::string>{"units"});
