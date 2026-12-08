@@ -764,8 +764,8 @@ outlier), Format Document 95 to 238 ms, medians 103 to 114 (84 to 254, medians 9
 The same within the noise; this container is slower and noisier than the one 0.9.0 was
 measured on, so the figures are not comparable with the paragraph above, only with each
 other. Each of Baker's stacks at 0.10.0 (baker-dev 0a4cbde) opens with no error, warning or
-note, Hearth's `(@handles on_need_critical)` included once the reference's messages are
-declared.
+note. A class added to Hearth with `(@handles on_need_critical)`, a message its C++ sends,
+was a false warning until the reference's messages were declared.
 
 ## Baker
 
