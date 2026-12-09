@@ -31,6 +31,8 @@ add_library(baker_lsp_core STATIC
   src/reference.cpp
   src/rewrite.cpp)
 target_include_directories(baker_lsp_core PUBLIC src)
+# The release, as the server reports it to the editor (serverInfo).
+target_compile_definitions(baker_lsp_core PRIVATE BAKER_LSP_VERSION="${PROJECT_VERSION}")
 target_link_libraries(baker_lsp_core PUBLIC baker::baker baker::tools nlohmann_json::nlohmann_json)
 if(WIN32)
   target_link_libraries(baker_lsp_core PUBLIC ws2_32)

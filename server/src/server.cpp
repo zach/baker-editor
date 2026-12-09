@@ -309,7 +309,7 @@ void Server::request(const json& message) {
                  json::array({"baker.writeBack", "baker.evaluate", "baker.try", "baker.revert"})}}},
               {"completionProvider",
                {{"triggerCharacters", json::array({"(", "{", " ", "/", "."})}}}}},
-            {"serverInfo", {{"name", "baker-lsp"}, {"version", "0.1.0"}}}};
+            {"serverInfo", {{"name", "baker-lsp"}, {"version", BAKER_LSP_VERSION}}}};
     } else if (method == "textDocument/hover") {
         reply["result"] = hover(message.value("params", json::object()));
     } else if (method == "textDocument/definition") {

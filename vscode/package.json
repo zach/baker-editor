@@ -2,7 +2,7 @@
   "name": "baker",
   "displayName": "Baker",
   "description": "Baker data files: diagnostics, hover, completion and go-to-definition from Baker itself",
-  "version": "0.1.0",
+  "version": "0.10.0",
   "publisher": "baker",
   "license": "MIT",
   "repository": {

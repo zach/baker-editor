@@ -33,8 +33,8 @@ in a workspace that holds one and gives such files the language `baker`.
 cmake --build build                                 # the server
 cd vscode && npm ci && npm run compile && npm test  # the extension, and its grammar's tests
 npm run bundle-server -- ../build/server            # copy baker-lsp into the extension
-npx vsce package --no-dependencies                  # baker-0.1.0.vsix
-code --install-extension baker-0.1.0.vsix
+npx vsce package --no-dependencies                  # baker-0.10.0.vsix
+code --install-extension baker-0.10.0.vsix
 ```
 
 Settings: `baker.server.path` (default: the bundled server, else `baker-lsp` on the PATH),
@@ -774,6 +774,9 @@ and `baker::tools`.
 `-DBAKER_EDITOR_BAKER_DIR=PATH` builds against a local checkout instead. The stacks it is
 tried on come from Baker's development repository, `zach/baker-dev` (`stacks/`), which the
 release leaves out.
+
+baker-editor's own releases are tags, `v0.10.0` the first, each named for the Baker release
+it builds against; `CHANGELOG.md` says what each holds.
 
 ## Requirements for Baker
 
